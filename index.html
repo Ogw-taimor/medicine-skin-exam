@@ -19,7 +19,7 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
 @media(max-width:600px){.lecture-filter{align-items:stretch;flex-direction:column;gap:8px}.lecture-filter select{width:100%;min-width:0}header{padding:28px 17px 20px}.wrap{padding:0 14px 48px}.question,.written{padding:17px}.qtext{font-size:16px}.tab{flex:1;padding:10px 8px;font-size:13px}.intro h2{font-size:20px}.option{padding:12px;font-size:14px}.qtop{align-items:flex-start}}</style></head>
 <body>
 <div id="intro"><span>A<span style="color:#8b9cff">.</span>Qady<b>.</b></span></div>
-<header><div class="eyebrow">Medicine &amp; Skin • Revision hub</div><div class="brand">A<span>.</span>Qady</div><p class="sub">A focused question bank for smarter revision.</p><div class="stats"><div class="stat"><strong id="mcCount">163</strong> MCQs</div><div class="stat"><strong>3</strong> Study modes</div><div class="stat"><strong>5</strong> Dental management essays</div></div></header>
+<header><div class="eyebrow">Medicine &amp; Skin • Revision hub</div><div class="brand">A<span>.</span>Qady</div><p class="sub">A focused question bank for smarter revision.</p><div class="stats"><div class="stat"><strong id="mcCount">218</strong> MCQs</div><div class="stat"><strong>3</strong> Study modes</div><div class="stat"><strong>5</strong> Dental management essays</div></div></header>
 <main class="wrap">
 <nav class="tabs" aria-label="Exam sections">
 <button class="tab active" data-tab="solve">Solve MCQs</button><button class="tab" data-tab="answered">Answered</button><button class="tab" data-tab="written">Written</button>
@@ -286,8 +286,10 @@ const lectureOrder=["hypertension - Copy - Copy.pdf","Rheumatic fever.pdf","Valv
 function setupSectionFilter(){
  const select=document.getElementById('lecture-filter');
  const sections=lectureOrder.filter(s=>questions.some(q=>q.s===s));
+ const unassigned=questions.filter(q=>!q.s||!sections.includes(q.s));
  const total=questions.length;
- select.innerHTML='<option value="all">All lectures ('+total+' MCQs)</option>'+sections.map(s=>'<option value="'+s+'">'+s+' ('+questions.filter(q=>q.s===s).length+')</option>').join('');
+ document.getElementById('mcCount').textContent=total;
+ select.innerHTML='<option value="all">All lectures ('+total+' MCQs)</option>'+sections.map(s=>'<option value="'+s+'">'+s+' ('+questions.filter(q=>q.s===s).length+')</option>').join('')+(unassigned.length?'<option value="__unassigned">Needs lecture assignment ('+unassigned.length+')</option>':'');
  select.addEventListener('change',applySectionFilter);
  applySectionFilter();
 }
@@ -295,11 +297,11 @@ function applySectionFilter(){
  const selected=document.getElementById('lecture-filter').value;
  let visible=0;
  document.querySelectorAll('#solve-list .question[data-section]').forEach(card=>{
-   const show=selected==='all'||card.dataset.section===selected;
+   const show=selected==='all'||(selected==='__unassigned'?(!card.dataset.section||!lectureOrder.includes(card.dataset.section)):card.dataset.section===selected);
    card.hidden=!show;
    if(show) visible++;
  });
- const label=selected==='all'?'all lectures':selected;
+ const label=selected==='all'?'all lectures':(selected==='__unassigned'?'questions needing lecture assignment':selected);
  document.getElementById('lecture-count').textContent='Showing '+visible+' MCQs · '+label;
  updateVisibleProgress();
 }
