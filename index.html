@@ -20,11 +20,11 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
 <body>
 <div id="intro"><span>A<span style="color:#8b9cff">.</span>Qady<b>.</b></span></div>
 <header><div class="eyebrow">Medicine &amp; Skin • Revision hub</div><div class="brand">A<span>.</span>Qady</div><p class="sub">A focused question bank for smarter revision.</p><div class="stats"><div class="stat"><strong id="mcCount">163</strong> MCQs</div><div class="stat"><strong>3</strong> Study modes</div><div class="stat"><strong>5</strong> Dental management essays</div></div></header>
-<main class="wrap"><div class="lecture-filter"><label for="lecture-filter">CHOOSE LECTURE</label><select id="lecture-filter"><option value="all">All lectures</option></select><span id="lecture-count">Showing all MCQs</span></div>
+<main class="wrap">
 <nav class="tabs" aria-label="Exam sections">
 <button class="tab active" data-tab="solve">Solve MCQs</button><button class="tab" data-tab="answered">Answered</button><button class="tab" data-tab="written">Written</button>
 </nav>
-<section id="solve" class="panel active"><div class="intro"><h2>MCQ Questions</h2><div class="solve-actions"><span class="count" id="progress">0 / 163 answered</span><button type="button" class="reset-btn" id="reset-mcqs">↻ Restart MCQs</button></div></div><div id="solve-list"></div></section>
+<section id="solve" class="panel active"><div class="intro"><h2>MCQ Questions</h2><div class="solve-actions"><span class="count" id="progress">0 / 163 answered</span><button type="button" class="reset-btn" id="reset-mcqs">↻ Restart MCQs</button></div></div><div class="lecture-filter"><label for="lecture-filter">CHOOSE LECTURE</label><select id="lecture-filter"><option value="all">All lectures</option></select><span id="lecture-count">Showing all MCQs</span></div><div id="solve-list"></div></section>
 <section id="answered" class="panel"><div class="intro"><h2>Answer key & explanations</h2><span class="count">All correct answers are always visible</span></div><div id="answer-list" class="answer-list"></div></section>
 <section id="written" class="panel"><div class="intro"><h2>Expected Essays &amp; Clinical Cases</h2><span class="count">5 point-form essays · 15 clinical case scenarios · diagnosis, drug clues & dental management</span></div><div id="written-list"></div></section>
 </main>
@@ -245,10 +245,10 @@ function setupSectionFilter(){
 function applySectionFilter(){
  const selected=document.getElementById('lecture-filter').value;
  let visible=0;
- document.querySelectorAll('#solve-list .question[data-section],#answer-list .question[data-section]').forEach(card=>{
+ document.querySelectorAll('#solve-list .question[data-section]').forEach(card=>{
    const show=selected==='all'||card.dataset.section===selected;
    card.hidden=!show;
-   if(card.closest('#solve-list')&&show) visible++;
+   if(show) visible++;
  });
  const label=selected==='all'?'all lectures':(sectionLabels[selected]||selected);
  document.getElementById('lecture-count').textContent='Showing '+visible+' MCQs · '+label;
