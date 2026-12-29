@@ -236,8 +236,9 @@ const sectionLabels={
 };
 function setupSectionFilter(){
  const select=document.getElementById('lecture-filter');
- const sections=[...new Set(questions.map(q=>q.s))].sort((a,b)=>(sectionLabels[a]||a).localeCompare(sectionLabels[b]||b));
- select.innerHTML='<option value="all">All lectures ('+questions.length+' MCQs)</option>'+sections.map(s=>'<option value="'+s+'">'+(sectionLabels[s]||s)+' ('+questions.filter(q=>q.s===s).length+')</option>').join('');
+ const sections=[...new Set(questions.map(q=>q.s).filter(Boolean))].sort((a,b)=>(sectionLabels[a]||a).localeCompare(sectionLabels[b]||b));
+ const total=sections.reduce((sum,s)=>sum+questions.filter(q=>q.s===s).length,0);
+ select.innerHTML='<option value="all">All lectures ('+total+' MCQs)</option><optgroup label="INDIVIDUAL LECTURES">'+sections.map(s=>'<option value="'+s+'">'+(sectionLabels[s]||s)+' ('+questions.filter(q=>q.s===s).length+')</option>').join('')+'</optgroup>';
  select.addEventListener('change',applySectionFilter);
  applySectionFilter();
 }
